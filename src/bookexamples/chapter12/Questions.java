@@ -1,6 +1,4 @@
-package bookexamples.chapter9.mypack;
-
-import bookexamples.chapter12.Answers;
+package bookexamples.chapter12;
 import java.util.Random;
 
 public class Questions {
