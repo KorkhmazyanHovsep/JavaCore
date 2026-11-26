@@ -1,7 +1,4 @@
 package bookexamples.chapter12;
-
-import bookexamples.chapter9.mypack.Questions;
-
 public class AskMe2 {
     static void answer(Answers result) {
         switch (result) {
