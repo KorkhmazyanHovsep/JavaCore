@@ -1,36 +1,24 @@
-package bookexamples.chapter9.mypack;
+package bookexamples.chapter12;
 
-public class AskMe implements SharedConstants {
-    static void answer(int result) {
+import bookexamples.chapter9.mypack.Questions;
+
+public class AskMe {
+    static void answer(Answers result) {
         switch (result) {
-            case NO:
-                System.out.println("No");
-                break;
-            case YES:
-                System.out.println("Yes");
-                break;
-            case MAYBE:
-                System.out.println("Maybe");
-                break;
-            case LATER:
-                System.out.println("Later");
-                break;
-            case SOON:
-                System.out.println("Soon");
-                break;
-            case NEVER:
-                System.out.println("Never");
-                break;
+            case NO -> System.out.println("No");
+            case YES -> System.out.println("Yes");
+            case MAYBE -> System.out.println("Maybe");
+            case LATER -> System.out.println("Later");
+            case SOON -> System.out.println("Soon");
+            case NEVER -> System.out.println("Never");
         }
     }
 
     public static void main(String[] args) {
-        Question q = new Question();
-
+        Questions q = new Questions();
         answer(q.ask());
         answer(q.ask());
         answer(q.ask());
         answer(q.ask());
     }
 }
-

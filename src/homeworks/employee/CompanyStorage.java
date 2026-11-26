@@ -4,11 +4,19 @@ public class CompanyStorage {
     private Company[] companies = new Company[10];
     private int size = 0;
 
+
     public void add(Company company) {
-        if (size == companies.length) {
-            extend();
+        try {
+            if (company == null || company.getCompanyID() == null) {
+                throw new IllegalArgumentException("Company and company ID must not be null.");
+            }
+            if (size == companies.length) {
+                extend();
+            }
+            companies[size++] = company;
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error adding company: " + e.getMessage());
         }
-        companies[size++] = company;
     }
 
     private void extend() {
