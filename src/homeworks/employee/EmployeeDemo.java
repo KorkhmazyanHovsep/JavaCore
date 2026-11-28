@@ -8,6 +8,10 @@ import homeworks.employee.exceptions.DuplicateEmployeeException;
 import homeworks.employee.exceptions.EmployeeAlreadyFiredException;
 import homeworks.employee.exceptions.EmployeeNotFoundException;
 import homeworks.employee.exceptions.InvalidSalaryException;
+import homeworks.employee.models.Company;
+import homeworks.employee.models.Employee;
+import homeworks.employee.storages.CompanyStorage;
+import homeworks.employee.storages.EmployeeStorage;
 
 import java.util.Scanner;
 

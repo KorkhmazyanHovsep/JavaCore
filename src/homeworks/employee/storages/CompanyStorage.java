@@ -1,6 +1,7 @@
-package homeworks.employee;
+package homeworks.employee.storages;
 
 import homeworks.employee.exceptions.CompanyNotFoundException;
+import homeworks.employee.models.Company;
 
 public class CompanyStorage {
     private Company[] companies = new Company[10];

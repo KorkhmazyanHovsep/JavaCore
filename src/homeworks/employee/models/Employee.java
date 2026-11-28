@@ -1,4 +1,4 @@
-package homeworks.employee;
+package homeworks.employee.models;
 
 import homeworks.employee.enums.Department;
 import homeworks.employee.enums.EmployeeStatus;

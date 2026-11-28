@@ -1,9 +1,10 @@
-package homeworks.employee;
+package homeworks.employee.storages;
 
 import homeworks.employee.enums.Department;
 import homeworks.employee.enums.EmployeeStatus;
 import homeworks.employee.exceptions.DuplicateEmployeeException;
 import homeworks.employee.exceptions.EmployeeNotFoundException;
+import homeworks.employee.models.Employee;
 
 public class EmployeeStorage {
     private Employee[] employees = new Employee[10];
