@@ -1,22 +1,19 @@
 package homeworks.employee;
 
+import homeworks.employee.exceptions.CompanyNotFoundException;
+
 public class CompanyStorage {
     private Company[] companies = new Company[10];
     private int size = 0;
 
-
     public void add(Company company) {
-        try {
-            if (company == null || company.getCompanyID() == null) {
-                throw new IllegalArgumentException("Company and company ID must not be null.");
-            }
-            if (size == companies.length) {
-                extend();
-            }
-            companies[size++] = company;
-        } catch (IllegalArgumentException e) {
-            System.out.println("Error adding company: " + e.getMessage());
+        if (company == null) {
+            return;
         }
+        if (size == companies.length) {
+            extend();
+        }
+        companies[size++] = company;
     }
 
     private void extend() {
@@ -35,26 +32,25 @@ public class CompanyStorage {
         }
     }
 
-    public Company getById(String id) {
+    public Company getById(String id) throws CompanyNotFoundException {
         for (int i = 0; i < size; i++) {
-            if (companies[i].getCompanyID().equals(id)) {
+            if (companies[i] != null && id != null && id.equals(companies[i].getCompanyID())) {
                 return companies[i];
             }
         }
-        return null;
+        throw new CompanyNotFoundException("Company with ID " + id + " not found.");
     }
 
-    public void deleteByID(String id) {
+    public void deleteByID(String id) throws CompanyNotFoundException {
         int index = -1;
         for (int i = 0; i < size; i++) {
-            if (companies[i].getCompanyID().equals(id)) {
+            if (companies[i] != null && id != null && id.equals(companies[i].getCompanyID())) {
                 index = i;
                 break;
             }
         }
         if (index == -1) {
-            System.out.println("Company with ID " + id + " not found.");
-            return;
+            throw new CompanyNotFoundException("Company with ID " + id + " not found.");
         }
 
         for (int i = index; i < size - 1; i++) {
