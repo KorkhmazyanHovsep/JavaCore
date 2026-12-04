@@ -1,9 +1,14 @@
 package classroomexamples.studentportal.model;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.Date;
 import java.util.Objects;
 
-public class Course {
+public class Course implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private String name;
     private String teacherName;
     private double price;
@@ -55,7 +60,10 @@ public class Course {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Course course = (Course) o;
-        return Double.compare(price, course.price) == 0 && Objects.equals(name, course.name) && Objects.equals(teacherName, course.teacherName) && Objects.equals(startDate, course.startDate);
+        return Double.compare(price, course.price) == 0
+                && Objects.equals(name, course.name)
+                && Objects.equals(teacherName, course.teacherName)
+                && Objects.equals(startDate, course.startDate);
     }
 
     @Override

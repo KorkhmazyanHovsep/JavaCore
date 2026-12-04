@@ -1,9 +1,11 @@
 package classroomexamples.studentportal.storage;
 
 import classroomexamples.studentportal.model.Course;
-import classroomexamples.studentportal.model.Student;
 
-public class CourseStorage {
+import java.io.Serial;
+import java.io.Serializable;
+
+public class CourseStorage implements Serializable {
     private Course[] array = new Course[10];
     private int size = 0;
 
@@ -11,7 +13,6 @@ public class CourseStorage {
         for (Course course : courses) {
             add(course);
         }
-
     }
 
     public void add(Course course) {
@@ -21,13 +22,11 @@ public class CourseStorage {
         array[size++] = course;
     }
 
-
     private void extend() {
         Course[] temp = new Course[array.length + 10];
         System.arraycopy(array, 0, temp, 0, array.length);
         array = temp;
     }
-
 
     public void print() {
         for (int i = 0; i < size; i++) {
@@ -44,7 +43,4 @@ public class CourseStorage {
         }
         return null;
     }
-
-
 }
-

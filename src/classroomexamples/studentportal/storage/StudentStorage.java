@@ -3,7 +3,10 @@ package classroomexamples.studentportal.storage;
 import classroomexamples.studentportal.model.Course;
 import classroomexamples.studentportal.model.Student;
 
-public class StudentStorage {
+import java.io.Serial;
+import java.io.Serializable;
+
+public class StudentStorage implements Serializable {
     private Student[] array = new Student[10];
     private int size = 0;
 
@@ -13,7 +16,6 @@ public class StudentStorage {
         }
         array[size++] = s;
     }
-
 
     private void extend() {
         Student[] temp = new Student[array.length + 10];
@@ -53,11 +55,3 @@ public class StudentStorage {
         }
     }
 }
-
-
-
-
-
-
-
-

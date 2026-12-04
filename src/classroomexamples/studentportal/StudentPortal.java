@@ -4,6 +4,7 @@ import classroomexamples.studentportal.model.Course;
 import classroomexamples.studentportal.model.Student;
 import classroomexamples.studentportal.storage.CourseStorage;
 import classroomexamples.studentportal.storage.StudentStorage;
+import classroomexamples.studentportal.util.FileUtil;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -11,8 +12,8 @@ import java.util.Scanner;
 
 public class StudentPortal implements Commands {
     private static Scanner scanner = new Scanner(System.in);
-    private static StudentStorage studentStorage = new StudentStorage();
-    private static CourseStorage courseStorage = new CourseStorage();
+    private static StudentStorage studentStorage = FileUtil.deserializeStudentStorage();
+    private static CourseStorage courseStorage = FileUtil.deserializeCourseStorage();
     public static SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
     public static void main(String[] args) throws ParseException {
@@ -24,6 +25,8 @@ public class StudentPortal implements Commands {
             String command = scanner.nextLine();
             switch (command) {
                 case EXIT:
+                    FileUtil.serializeCourseStorage(courseStorage);
+                    FileUtil.serializeStudentStorage(studentStorage);
                     isRunning = false;
                     break;
                 case ADD_STUDENT:
@@ -67,6 +70,7 @@ public class StudentPortal implements Commands {
         course.setStartDate(sdf.parse(courseDataArr[3].trim()));
 
         courseStorage.add(course);
+        FileUtil.serializeCourseStorage(courseStorage);
         System.out.println("Course Added.");
     }
 
@@ -116,6 +120,7 @@ public class StudentPortal implements Commands {
                 course
         );
         studentStorage.add(student);
+        FileUtil.serializeStudentStorage(studentStorage);
         System.out.println("Added Successfully");
     }
 }
