@@ -1,4 +1,4 @@
-package pluralsight.trivia;
+package pluralsightlabs.trivia;
 
 import java.util.*;
 import java.util.stream.Collectors;
